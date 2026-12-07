@@ -314,7 +314,7 @@ export class FormFieldComponent implements ControlValueAccessor {
   protected onInput(event: Event): void {
     const target = event.target as HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
     const newValue =
-      this.variant() === 'toggle'
+      this.variant() === 'toggle' || this.variant() === 'checkbox'
         ? (target as HTMLInputElement).checked
         : target.value;
     this.value.set(newValue);

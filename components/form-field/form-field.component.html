@@ -7,6 +7,7 @@
   [class.ds-form-field--disabled]="isDisabled()"
   [class.ds-form-field--toggle]="variant() === 'toggle'"
   [class.ds-form-field--toggle-spread]="variant() === 'toggle' && toggleAlign() === 'spread'"
+  [class.ds-form-field--checkbox]="variant() === 'checkbox'"
   [attr.data-variant]="variant()"
 >
   @if (label()) {
@@ -176,6 +177,36 @@
           <span class="ds-form-field__toggle-track">
             <span class="ds-form-field__toggle-thumb" aria-hidden="true"></span>
             <span class="ds-form-field__toggle-label" aria-hidden="true"></span>
+          </span>
+        </label>
+      }
+      <!--
+        ⭐ `LEAD-VISUALIZACAO` (`DEC-LVZ-3`, 2026-12-07) — o CHECKBOX redondo, o mesmo desenho do
+        `<ds-filter-dropdown>` (Figma `952-16226` marcado / `952-16214` desmarcado). Rótulo à direita,
+        pela mesma inversão de ordem do toggle. ⛔ Sem `role="switch"`: é uma escolha, não um interruptor.
+      -->
+      @case ('checkbox') {
+        <label class="ds-form-field__checkbox-wrap" [attr.for]="fieldId">
+          <input
+            class="ds-form-field__checkbox-input"
+            [id]="fieldId"
+            type="checkbox"
+            [attr.aria-describedby]="ariaDescribedBy()"
+            [disabled]="isDisabled()"
+            [checked]="!!value()"
+            (change)="onInput($event)"
+            (blur)="onBlur($event)"
+          />
+          <span class="ds-form-field__checkbox-box" aria-hidden="true">
+            <svg class="ds-form-field__checkbox-tick" viewBox="0 0 12 12" fill="none">
+              <path
+                d="M2.5 6.5L4.8 8.8L9.5 4"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
           </span>
         </label>
       }

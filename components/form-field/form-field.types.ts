@@ -10,6 +10,7 @@ export type FormFieldVariant =
   | 'textarea'
   | 'select'
   | 'toggle'
+  | 'checkbox'
   | 'search';
 
 export type FormFieldSize = 'sm' | 'md' | 'lg';

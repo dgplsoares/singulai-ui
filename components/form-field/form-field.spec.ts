@@ -66,6 +66,46 @@ describe('FormFieldComponent', () => {
     expect(cb.getAttribute('role')).toBe('switch');
   });
 
+  /**
+   * ⭐ `LEAD-VISUALIZACAO` `DEC-LVZ-3` — o checkbox redondo é uma ESCOLHA, não um interruptor: sem
+   * `role="switch"`, com o rótulo clicável e o valor booleano no CVA e no `valueChange`.
+   */
+  describe('variant=checkbox', () => {
+    beforeEach(() => {
+      fixture.componentRef.setInput('variant', 'checkbox');
+      fixture.componentRef.setInput('label', 'Registrar contato');
+      fixture.detectChanges();
+    });
+
+    it('renderiza um checkbox SEM role=switch, com a caixa redonda e o rótulo ligado a ele', () => {
+      const cb: HTMLInputElement = fixture.nativeElement.querySelector('input[type="checkbox"]');
+      expect(cb).toBeTruthy();
+      expect(cb.getAttribute('role')).toBeNull();
+      expect(fixture.nativeElement.querySelector('.ds-form-field__checkbox-box')).toBeTruthy();
+      expect(fixture.nativeElement.querySelector('.ds-form-field--checkbox')).toBeTruthy();
+      const rotulo: HTMLLabelElement = fixture.nativeElement.querySelector('.ds-form-field__label');
+      expect(rotulo.getAttribute('for')).toBe(cb.id);
+    });
+
+    it('marcar emite TRUE e desmarcar emite FALSE (não a string "on")', () => {
+      const emitidos: unknown[] = [];
+      component.valueChange.subscribe((v) => emitidos.push(v));
+      const cb: HTMLInputElement = fixture.nativeElement.querySelector('input[type="checkbox"]');
+
+      cb.click();
+      cb.click();
+
+      expect(emitidos).toEqual([true, false]);
+    });
+
+    it('o valor escrito pelo formulário marca a caixa', () => {
+      component.writeValue(true);
+      fixture.detectChanges();
+      const cb: HTMLInputElement = fixture.nativeElement.querySelector('input[type="checkbox"]');
+      expect(cb.checked).toBeTrue();
+    });
+  });
+
   it('renderiza search com icone e clear quando ha valor', () => {
     fixture.componentRef.setInput('variant', 'search');
     fixture.detectChanges();

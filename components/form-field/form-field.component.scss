@@ -394,6 +394,94 @@
     }
   }
 
+  // ==========================================================================
+  // Variant: checkbox redondo — o desenho do `<ds-filter-dropdown>` (Figma 952-16226 / 952-16214).
+  // `LEAD-VISUALIZACAO` `DEC-LVZ-3`: rótulo à direita, como o toggle `inline`.
+  // ==========================================================================
+  &--checkbox {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+
+    .ds-form-field__label {
+      order: 2;
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .ds-form-field__control {
+      order: 1;
+    }
+  }
+
+  &__checkbox-wrap {
+    display: inline-flex;
+    cursor: pointer;
+    position: relative;
+  }
+
+  &__checkbox-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+
+    &:focus-visible + .ds-form-field__checkbox-box {
+      outline: 2px solid var(--ds-apex-blue-500);
+      outline-offset: 2px;
+    }
+
+    &:checked + .ds-form-field__checkbox-box {
+      background: linear-gradient(180deg, #5C8DE2 0%, #27467C 100%);
+      border-color: #FFFFFF;
+      color: #FFFFFF;
+      box-shadow:
+        2px 2px 4px 0 rgba(114, 142, 171, 0.1),
+        -6px -6px 20px 0 #FFFFFF,
+        4px 4px 20px 0 rgba(111, 140, 176, 0.41);
+
+      .ds-form-field__checkbox-tick {
+        visibility: visible;
+      }
+    }
+
+    &:disabled + .ds-form-field__checkbox-box {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+  }
+
+  &__checkbox-box {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1px solid #D6E3F3;
+    background: #E3EDF7;
+    color: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow:
+      inset -4px -4px 9px 0 rgba(255, 255, 255, 0.6),
+      inset 4px 4px 14px 0 #C5D7EE;
+    transition:
+      background-color var(--ds-duration-medium) var(--ds-ease-in-out-soft),
+      box-shadow var(--ds-duration-medium) var(--ds-ease-in-out-soft),
+      border-color var(--ds-duration-medium) var(--ds-ease-in-out-soft);
+  }
+
+  &__checkbox-tick {
+    width: 10px;
+    height: 10px;
+    display: block;
+    visibility: hidden;
+  }
+
   &__toggle-wrap {
     display: inline-flex;
     cursor: pointer;

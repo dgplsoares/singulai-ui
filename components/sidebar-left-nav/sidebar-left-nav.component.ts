@@ -10,6 +10,7 @@ import {
   input,
   signal,
 } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { ConnectedPosition, OverlayModule } from '@angular/cdk/overlay';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { animate, style, transition, trigger } from '@angular/animations';
@@ -20,6 +21,7 @@ import { heroChevronDown, heroMagnifyingGlass } from '@ng-icons/heroicons/outlin
 
 import { ButtonComponent } from '../button';
 import { DropdownMenuComponent, type DropdownMenuItem } from '../dropdown-menu';
+import { ThumbnailAvatarComponent } from '../thumbnail-avatar';
 import { DsActiveSpinDirective } from '../../directives/active-spin.directive';
 import {
   SidebarMenuItem,
@@ -56,6 +58,8 @@ const STORAGE_KEY = 'ds-sidebar-state';
     ButtonComponent,
     DsActiveSpinDirective,
     DropdownMenuComponent,
+    NgTemplateOutlet,
+    ThumbnailAvatarComponent,
   ],
   // Icones HARDCODED no template (search + chevron). Provided no proprio
   // componente DS para garantir renderizacao independente do caller — alinhado

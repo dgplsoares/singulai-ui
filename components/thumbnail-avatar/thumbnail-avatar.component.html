@@ -10,6 +10,7 @@
       class="ds-thumbnail-avatar__img"
       [src]="src()!"
       [alt]="name()"
+      (error)="aoFalharAImagem()"
     />
   } @else {
     <span class="ds-thumbnail-avatar__initials" aria-hidden="true">{{

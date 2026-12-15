@@ -298,6 +298,13 @@ export class AiAssistantPanelComponent {
   readonly showTabs = input<boolean>(true);
 
   /**
+   * Controla o rodapé "Comprar mais créditos" do menu de créditos. Default `true`: quem não passa
+   * o input vê o menu de sempre. O caller passa `false` quando o usuário não pode comprar — o saldo
+   * e a barra continuam, porque ler o saldo é de todos; comprar não é.
+   */
+  readonly showBuyCredits = input<boolean>(true);
+
+  /**
    * ⭐ `IA-R13` 14.19 · `DEC-R13-BA` — o cabeçalho INATIVO: com `true`, as ações (créditos, maximizar, fechar) e as abas ficam
    *    inertes; o corpo projetado segue ativo — é onde mora o PARAR. Padrão `false`: o painel de sempre.
    */

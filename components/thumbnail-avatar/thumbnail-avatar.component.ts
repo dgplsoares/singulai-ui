@@ -3,6 +3,7 @@ import {
   Component,
   computed,
   input,
+  signal,
 } from '@angular/core';
 
 import { ThumbnailAvatarShape, ThumbnailAvatarSize } from './thumbnail-avatar.types';
@@ -19,7 +20,8 @@ import { iniciaisDe } from '../../utils/iniciais';
  * linear top-down (#5C8DE2 -> #27467C) + 2 letras (iniciais) brancas
  * centralizadas em Manrope SemiBold. Quando `src` e fornecido, renderiza
  * <img> ocupando 100% e mantem o radius. Fallback automatico para iniciais
- * caso `src` falhe (onerror).
+ * caso `src` falhe (onerror) — ⚠️ a promessa estava aqui desde a `REDASH-FASE-A`
+ * e o template nao tinha o `(error)`; cumprida na `foto-de-perfil` (`DEC-FDP-10`).
  *
  * Diferenca vs cell type='avatar' do <app-data-table>:
  *   - data-table: circle + gradient blue-to-purple
@@ -80,9 +82,22 @@ export class ThumbnailAvatarComponent {
    */
   protected readonly initials = computed(() => iniciaisDe(this.name()));
 
-  /** Flag computada — mostra <img> quando ha src valido. */
+  /**
+   * A URL que falhou ao carregar (`foto-de-perfil`, `DEC-FDP-10`).
+   *
+   * ⭐ Guardada POR URL, nao num booleano: quando o usuario troca a foto, a URL nova e' tentada de novo. Um booleano
+   *    prenderia as iniciais ate' recarregar a pagina — justamente depois de o usuario ter consertado a foto.
+   */
+  private readonly urlQueFalhou = signal<string | null>(null);
+
+  /** Flag computada — mostra <img> quando ha src valido e ele nao falhou. */
   protected readonly hasImage = computed(() => {
-    const url = this.src();
-    return !!url && url.trim().length > 0;
+    const url = this.src()?.trim();
+    return !!url && url !== this.urlQueFalhou();
   });
+
+  /** O `(error)` da imagem: a foto apagada ou fora do ar da' lugar as iniciais. */
+  protected aoFalharAImagem(): void {
+    this.urlQueFalhou.set(this.src()?.trim() ?? null);
+  }
 }

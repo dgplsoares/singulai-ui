@@ -181,16 +181,18 @@
                 }
               }
 
-              <!-- 8 · rodapé: comprar mais -->
-              <button
-                type="button"
-                class="ds-ai-assistant-panel__credits-buy"
-                role="menuitem"
-                (click)="onComprarCreditos()"
-              >
-                <ng-icon name="heroPlusCircle" size="16px"></ng-icon>
-                <span>Comprar mais créditos</span>
-              </button>
+              <!-- 8 · rodapé: comprar mais — some com showBuyCredits=false -->
+              @if (showBuyCredits()) {
+                <button
+                  type="button"
+                  class="ds-ai-assistant-panel__credits-buy"
+                  role="menuitem"
+                  (click)="onComprarCreditos()"
+                >
+                  <ng-icon name="heroPlusCircle" size="16px"></ng-icon>
+                  <span>Comprar mais créditos</span>
+                </button>
+              }
             </div>
           }
         </div>

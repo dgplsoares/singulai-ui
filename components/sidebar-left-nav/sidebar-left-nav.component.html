@@ -403,24 +403,42 @@
           ariaLabel="Menu da conta"
           (itemSelect)="userMenuSelect.emit($event)"
         >
-          <button class="ds-sidebar__user-button" type="button" aria-label="Minha Conta">
-            <img
-              class="ds-sidebar__user-icon"
-              [src]="userIconSrc()"
-              width="14"
-              height="18"
-              alt=""
-              aria-hidden="true"
-            />
+          <button
+            class="ds-sidebar__user-button"
+            [class.ds-sidebar__user-button--rosto]="!!user()"
+            type="button"
+            aria-label="Minha Conta"
+          >
+            <ng-container [ngTemplateOutlet]="rostoDaConta" />
           </button>
         </ds-dropdown-menu>
       } @else {
         <button
           class="ds-sidebar__user-button"
+          [class.ds-sidebar__user-button--rosto]="!!user()"
           type="button"
           aria-label="Minha Conta"
           (click)="onAccountClick()"
         >
+          <ng-container [ngTemplateOutlet]="rostoDaConta" />
+        </button>
+      }
+
+      <!--
+        `foto-de-perfil` (`DEC-FDP-10`): o rosto do botao — a foto, as iniciais quando nao ha' foto, e o icone so'
+        quando ainda nao ha' usuario (sem nome, nao ha' iniciais). Um template so' para os dois ramos acima: o mesmo
+        motivo de o botao ser o mesmo nos dois.
+      -->
+      <ng-template #rostoDaConta>
+        @if (user(); as usuario) {
+          <ds-thumbnail-avatar
+            class="ds-sidebar__user-avatar"
+            [name]="usuario.name"
+            [src]="usuario.avatarUrl ?? null"
+            size="sm"
+            shape="circle"
+          />
+        } @else {
           <img
             class="ds-sidebar__user-icon"
             [src]="userIconSrc()"
@@ -429,8 +447,8 @@
             alt=""
             aria-hidden="true"
           />
-        </button>
-      }
+        }
+      </ng-template>
 
       @if (isExpanded() && user()) {
         <span class="ds-sidebar__user-name">{{ user()!.name }}</span>

@@ -129,8 +129,10 @@ describe('SidebarLeftNavComponent', () => {
   // e um botao neumorphic com <img class="ds-sidebar__user-icon"> e o nome
   // so aparece em estado expanded. Substituido pelos 2 testes abaixo, que
   // descrevem o comportamento atual.
-  it('renderiza o botao de conta com o icone de usuario', () => {
-    fixture.componentRef.setInput('user', { name: 'John Doe' });
+  // ⚠️ `foto-de-perfil` (`DEC-FDP-10`, 2026-12-14): com usuario, o botao passou a mostrar a foto ou as iniciais
+  //    (`sidebar-left-nav.foto.spec.ts`). O icone ficou para o caso SEM usuario — e e' esse que este teste pina agora.
+  it('sem usuario, renderiza o botao de conta com o icone de usuario', () => {
+    fixture.componentRef.setInput('user', null);
     fixture.detectChanges();
 
     const userButton = fixture.nativeElement.querySelector(

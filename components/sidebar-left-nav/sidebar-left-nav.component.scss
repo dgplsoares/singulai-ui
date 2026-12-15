@@ -851,6 +851,17 @@
     }
   }
 
+  // `foto-de-perfil` (`DEC-FDP-10`): com usuario, o botao emoldura o avatar de 32px (o `sm` do DS) — 40px menos a borda
+  // de 1px e 3px de folga de cada lado. O anel neumorfico do botao fica visivel em volta da foto.
+  &__user-button--rosto {
+    padding: 3px;
+  }
+
+  &__user-avatar {
+    display: block;
+    pointer-events: none;
+  }
+
   &__user-icon {
     display: block;
     width: 24px;

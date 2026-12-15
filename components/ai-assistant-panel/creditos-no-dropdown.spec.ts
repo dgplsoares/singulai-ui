@@ -347,5 +347,23 @@ describe('`DIV-CRED-DROPDOWN` · o menu de Créditos IA', () => {
 
       expect(el.querySelector('.ds-ai-assistant-panel__credits-buy')).not.toBeNull();
     });
+
+    /**
+     * `permissao-por-papel-no-painel` · `DEC-PPN-7` — quem não compra não vê a porta.
+     * A compra é de `billing.manage` (`DEC-PPN-1`); o servidor já recusa com 403, e o botão
+     * levaria o professor a uma tela que o guard de rota devolve ao dashboard.
+     */
+    it('`showBuyCredits=false` tira o botão, e o saldo continua no menu', () => {
+      const el = abrir(montar({ credits: 850, creditsMonthlyLimit: 1000, showBuyCredits: false }));
+
+      expect(el.querySelector('.ds-ai-assistant-panel__credits-buy')).toBeNull();
+      expect(texto(el)).toContain('Créditos contratados');
+    });
+
+    it('o padrão segue mostrando o botão — quem não passa o input não muda nada', () => {
+      const el = abrir(montar({ credits: 850, creditsMonthlyLimit: 1000 }));
+
+      expect(el.querySelector('.ds-ai-assistant-panel__credits-buy')).not.toBeNull();
+    });
   });
 });

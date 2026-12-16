@@ -1,0 +1,62 @@
+<div class="ds-calendar" role="group" [attr.aria-label]="titulo()">
+  <div class="ds-calendar__cabecalho">
+    <span class="ds-calendar__titulo" aria-live="polite">{{ titulo() }}</span>
+    <div class="ds-calendar__setas">
+      <button
+        type="button"
+        class="ds-calendar__seta"
+        data-seta="anterior"
+        [disabled]="!podeVoltar()"
+        [attr.aria-label]="textos().previousMonth"
+        (click)="navegar(-1)"
+      >
+        <ng-icon name="heroChevronLeft" aria-hidden="true" />
+      </button>
+      <button
+        type="button"
+        class="ds-calendar__seta"
+        data-seta="proximo"
+        [disabled]="!podeAvancar()"
+        [attr.aria-label]="textos().nextMonth"
+        (click)="navegar(1)"
+      >
+        <ng-icon name="heroChevronRight" aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+
+  <table class="ds-calendar__grade" role="grid">
+    <thead>
+      <tr>
+        @for (d of diasDaSemana(); track $index) {
+          <th scope="col" class="ds-calendar__dia-da-semana" [attr.abbr]="d.longo">{{ d.curto }}</th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (semana of semanas(); track $index) {
+        <tr>
+          @for (casa of semana; track casa.date) {
+            <td role="gridcell" [attr.aria-selected]="casa.inMonth ? casa.selected : null">
+              @if (casa.inMonth) {
+                <button
+                  type="button"
+                  class="ds-calendar__dia"
+                  [class.ds-calendar__dia--habilitado]="casa.enabled"
+                  [class.ds-calendar__dia--selecionado]="casa.selected"
+                  [attr.data-date]="casa.date"
+                  [attr.aria-label]="casa.label"
+                  [attr.aria-pressed]="casa.selected"
+                  [disabled]="!casa.enabled"
+                  (click)="escolher(casa)"
+                >
+                  {{ casa.day }}
+                </button>
+              }
+            </td>
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

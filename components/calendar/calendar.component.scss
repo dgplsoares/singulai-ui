@@ -1,0 +1,131 @@
+// ============================================================================
+// ds-calendar — o calendário de um mês, para escolher um dia (`MENTORIA-1-1`).
+//
+// ⛔ SÓ TOKENS (`DEC-AGD-10`): nenhuma cor literal. O que um tema quiser trocar sem tocar no componente está nas
+//    propriedades `--ds-calendar-*`, com padrão nos tokens do DS — o portal do aluno as remapeia para o tema dele.
+// LIGHTMODE-FIRST: zero :host-context(.dark).
+// ============================================================================
+
+:host {
+  display: block;
+  width: 100%;
+
+  --ds-calendar-font: var(--ds-font-family-base);
+  --ds-calendar-title-color: var(--ds-text-title);
+  --ds-calendar-weekday-color: var(--ds-text-secondary);
+  --ds-calendar-day-color: var(--ds-text-secondary);
+  --ds-calendar-enabled-color: var(--ds-apex-blue-700);
+  --ds-calendar-enabled-bg: var(--ds-apex-blue-100);
+  --ds-calendar-selected-color: var(--ds-surface-card);
+  --ds-calendar-selected-bg: var(--ds-apex-blue-500);
+  --ds-calendar-focus-ring: var(--ds-apex-blue-300);
+  --ds-calendar-arrow-color: var(--ds-text-title);
+  --ds-calendar-arrow-border: var(--ds-border-light);
+  --ds-calendar-arrow-bg: var(--ds-surface-card);
+  --ds-calendar-radius: var(--ds-radius-pill);
+  --ds-calendar-day-size: 40px;
+}
+
+.ds-calendar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-md);
+  font-family: var(--ds-calendar-font);
+}
+
+.ds-calendar__cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-md);
+}
+
+.ds-calendar__titulo {
+  font-size: var(--ds-font-size-md);
+  font-weight: 700;
+  color: var(--ds-calendar-title-color);
+}
+
+.ds-calendar__setas {
+  display: flex;
+  gap: var(--ds-space-sm);
+}
+
+.ds-calendar__seta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--ds-calendar-arrow-border);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-calendar-arrow-bg);
+  color: var(--ds-calendar-arrow-color);
+  cursor: pointer;
+  font-size: 16px;
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ds-calendar-focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+.ds-calendar__grade {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 var(--ds-space-2xs);
+  table-layout: fixed;
+
+  td {
+    padding: 0;
+    text-align: center;
+  }
+}
+
+.ds-calendar__dia-da-semana {
+  padding-bottom: var(--ds-space-xs);
+  font-size: var(--ds-font-size-xs);
+  font-weight: 600;
+  color: var(--ds-calendar-weekday-color);
+  text-align: center;
+}
+
+.ds-calendar__dia {
+  width: var(--ds-calendar-day-size);
+  max-width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ds-calendar-radius);
+  background: transparent;
+  color: var(--ds-calendar-day-color);
+  font-family: inherit;
+  font-size: var(--ds-font-size-sm);
+  opacity: 0.55;
+  cursor: default;
+  transition: background var(--ds-duration-fast) var(--ds-ease-default);
+
+  &:focus-visible {
+    outline: 2px solid var(--ds-calendar-focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+.ds-calendar__dia--habilitado {
+  background: var(--ds-calendar-enabled-bg);
+  color: var(--ds-calendar-enabled-color);
+  font-weight: 700;
+  opacity: 1;
+  cursor: pointer;
+}
+
+.ds-calendar__dia--selecionado {
+  background: var(--ds-calendar-selected-bg);
+  color: var(--ds-calendar-selected-color);
+}

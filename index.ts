@@ -30,6 +30,8 @@ export * from './components/image-dropzone';
 export * from './components/page-nav';
 export * from './components/accordion';
 export * from './components/type-picker';
+// `MENTORIA-1-1` — o editor da semana de disponibilidade (`DEC-AGD-10`).
+export * from './components/weekly-availability';
 export * from './components/accordion-item';
 export * from './components/card-panel';
 export * from './components/nav-footer';

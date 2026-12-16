@@ -660,3 +660,39 @@ describe('FormFieldComponent — toggle spread com dica (`CERT-UX`)', () => {
     expect(dica.top).toBeGreaterThanOrEqual(rotulo.bottom - 2);
   });
 });
+
+describe('FormFieldComponent — `ariaLabel` (`MENTORIA-1-1`)', () => {
+  let fixture: ComponentFixture<FormFieldComponent>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [FormFieldComponent],
+      providers: [provideIcons({ heroChevronDown, heroMagnifyingGlass, heroXMark })],
+    }).compileComponents();
+    fixture = TestBed.createComponent(FormFieldComponent);
+  });
+
+  it('sem `ariaLabel`, o campo não ganha o atributo — o comportamento de antes', () => {
+    fixture.componentRef.setInput('variant', 'text');
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('input')!.hasAttribute('aria-label')).toBeFalse();
+  });
+
+  it('com `ariaLabel`, o campo de hora sem rótulo visível ganha o nome acessível', () => {
+    fixture.componentRef.setInput('variant', 'text');
+    fixture.componentRef.setInput('type', 'time');
+    fixture.componentRef.setInput('ariaLabel', 'Início — Segunda');
+    fixture.detectChanges();
+    const campo = fixture.nativeElement.querySelector('input[type="time"]') as HTMLInputElement;
+    expect(campo.getAttribute('aria-label')).toBe('Início — Segunda');
+    expect(fixture.nativeElement.querySelector('label')).toBeNull();
+  });
+
+  it('vale também no select', () => {
+    fixture.componentRef.setInput('variant', 'select');
+    fixture.componentRef.setInput('options', [{ value: 'a', label: 'A' }]);
+    fixture.componentRef.setInput('ariaLabel', 'Fuso');
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('select')!.getAttribute('aria-label')).toBe('Fuso');
+  });
+});

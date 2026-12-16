@@ -222,6 +222,14 @@ export class FormFieldComponent implements ControlValueAccessor {
   /** Pre-fixo aria-describedby externo (para concat com hint/error internos). */
   readonly externalDescribedBy = input<string | null>(null);
 
+  /**
+   * `MENTORIA-1-1` — o nome acessível do campo quando ele NÃO tem rótulo visível (o editor semanal tem dois campos de
+   * hora por faixa, e um rótulo em cada um poluiria a linha). Vale para `text`, `textarea` e `select`.
+   * ⚠️ Com `label` presente, prefira o rótulo: `aria-label` o sobrepõe para o leitor de tela. Default `null` = sem
+   * atributo, o comportamento de antes.
+   */
+  readonly ariaLabel = input<string | null>(null);
+
   // --------------------------------------------------------------------------
   // Asset overrides (split-ready). Defaults preservam paths Singulai atuais.
   // --------------------------------------------------------------------------

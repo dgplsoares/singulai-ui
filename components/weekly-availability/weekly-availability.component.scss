@@ -1,0 +1,98 @@
+// ============================================================================
+// ds-weekly-availability — o editor da semana de disponibilidade (`MENTORIA-1-1`).
+//
+// ⛔ SÓ TOKENS (`DEC-AGD-10`): nenhuma cor literal. O que um tema quiser trocar sem tocar no componente está nas
+//    propriedades `--ds-weekly-*`, com padrão nos tokens do DS.
+// LIGHTMODE-FIRST: zero :host-context(.dark).
+// ============================================================================
+
+:host {
+  display: block;
+  width: 100%;
+
+  --ds-weekly-row-bg: var(--ds-surface-card);
+  --ds-weekly-row-border: var(--ds-border-light);
+  --ds-weekly-day-color: var(--ds-text-title);
+  --ds-weekly-muted-color: var(--ds-text-secondary);
+  --ds-weekly-error-color: var(--ds-form-error-text);
+}
+
+.ds-weekly {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-md);
+}
+
+.ds-weekly__dia {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--ds-space-lg);
+  padding: var(--ds-space-lg) var(--ds-space-xl);
+  background: var(--ds-weekly-row-bg);
+  border: 1px solid var(--ds-weekly-row-border);
+  border-radius: var(--ds-radius-md);
+}
+
+.ds-weekly__dia--erro {
+  border-color: var(--ds-weekly-error-color);
+}
+
+.ds-weekly__nome {
+  padding-top: var(--ds-space-sm);
+  font-family: var(--ds-font-family-base);
+  font-size: var(--ds-font-size-base);
+  font-weight: 600;
+  color: var(--ds-weekly-day-color);
+}
+
+.ds-weekly__faixas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-sm);
+  min-width: 0;
+}
+
+.ds-weekly__faixa {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-md);
+  flex-wrap: wrap;
+}
+
+.ds-weekly__hora {
+  width: 120px;
+}
+
+.ds-weekly__ate,
+.ds-weekly__indisponivel {
+  font-family: var(--ds-font-family-base);
+  font-size: var(--ds-font-size-sm);
+  color: var(--ds-weekly-muted-color);
+}
+
+.ds-weekly__indisponivel {
+  padding-top: var(--ds-space-sm);
+}
+
+.ds-weekly__erro {
+  font-family: var(--ds-font-family-base);
+  font-size: var(--ds-font-size-sm);
+  color: var(--ds-weekly-error-color);
+}
+
+// O botão de adicionar ocupa a 3ª coluna da linha; no grid, um item sem `justify-self` estica até a largura da célula.
+.ds-weekly__adicionar {
+  justify-self: end;
+}
+
+@media (max-width: 767px) {
+  .ds-weekly__dia {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  // Numa coluna só, o botão fica embaixo das faixas, alinhado ao início, do tamanho do próprio texto.
+  .ds-weekly__adicionar {
+    justify-self: start;
+  }
+}

@@ -1,0 +1,65 @@
+<div class="ds-weekly" role="group" [attr.aria-label]="textos().ariaLabel">
+  @for (dia of dias(); track dia.weekday) {
+    <div
+      class="ds-weekly__dia"
+      [class.ds-weekly__dia--vazio]="!dia.faixas.length"
+      [class.ds-weekly__dia--erro]="!!dia.erro"
+      [attr.data-weekday]="dia.weekday"
+    >
+      <span class="ds-weekly__nome">{{ dia.nome }}</span>
+
+      <div class="ds-weekly__faixas">
+        @for (f of dia.faixas; track f.index) {
+          <div class="ds-weekly__faixa">
+            <ds-form-field
+              class="ds-weekly__hora"
+              variant="text"
+              type="time"
+              size="sm"
+              [ariaLabel]="textos().start + ' — ' + dia.nome"
+              [disabled]="disabled()"
+              [ngModel]="f.rule.start"
+              (ngModelChange)="alterar(f.index, 'start', $event)"
+            />
+            <span class="ds-weekly__ate">{{ textos().to }}</span>
+            <ds-form-field
+              class="ds-weekly__hora"
+              variant="text"
+              type="time"
+              size="sm"
+              [ariaLabel]="textos().end + ' — ' + dia.nome"
+              [disabled]="disabled()"
+              [ngModel]="f.rule.end"
+              (ngModelChange)="alterar(f.index, 'end', $event)"
+            />
+            <ds-button
+              variant="action-icon"
+              size="sm"
+              iconLeft="heroTrash"
+              variantColor="danger"
+              [ariaLabel]="textos().remove + ' — ' + dia.nome"
+              [disabled]="disabled()"
+              (click)="remover(f.index)"
+            />
+          </div>
+        } @empty {
+          <span class="ds-weekly__indisponivel">{{ textos().unavailable }}</span>
+        }
+
+        @if (dia.erro) {
+          <span class="ds-weekly__erro" role="alert">{{ dia.erro }}</span>
+        }
+      </div>
+
+      <ds-button
+        class="ds-weekly__adicionar"
+        variant="action-add"
+        size="sm"
+        iconLeft="heroPlus"
+        [ariaLabel]="textos().add + ' — ' + dia.nome"
+        [disabled]="disabled()"
+        (click)="adicionar(dia.weekday)"
+      >{{ textos().add }}</ds-button>
+    </div>
+  }
+</div>
